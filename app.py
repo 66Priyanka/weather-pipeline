@@ -14,7 +14,9 @@ st.subheader("Highest temperature each day (°C)")
 st.line_chart(data.pivot(index="date", columns="city", values="max_temp_c"))
 
 st.subheader("Rain and snow each day (mm of water)")
-st.bar_chart(data.pivot(index="date", columns="city", values="rain_mm"), stack=False)
+# Dates as text, so each day gets its own group of bars, side by side
+rain = data.assign(day=data["date"].dt.strftime("%Y-%m-%d"))
+st.bar_chart(rain.pivot(index="day", columns="city", values="rain_mm"), stack=False)
 
 if not data.empty:
     st.caption(f"Latest day in the data: {data['date'].max():%d %B %Y}")
