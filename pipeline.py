@@ -85,7 +85,7 @@ TESTS = {
     "temperatures make sense": """
         SELECT count(*) FROM fact_weather
         WHERE max_temp_c < min_temp_c
-           OR max_temp_c > -100 OR min_temp_c < -90""",
+           OR max_temp_c > 60 OR min_temp_c < -90""",
 }
 
 
